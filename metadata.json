@@ -1,0 +1,6 @@
+{
+  "name": "NAZARIM AYAKKABI",
+  "description": "Gaziantep Şahinbey Kepenek'te bulunan orijinal Nazarım Ayakkabı mağazasının dijital vitrini. Kadın, erkek ve çocuk spor ayakkabıları, günlük sneaker modelleri, sandalet ve terlik seçenekleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
