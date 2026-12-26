@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {CategoryId} from './data/storeData';
 import {Header} from './components/Header';
 import {Hero} from './components/Hero';
+import {ManufacturerTrust} from './components/ManufacturerTrust';
 import {Categories} from './components/Categories';
 import {ProductShowcase} from './components/ProductShowcase';
 import {WhyNazarim} from './components/WhyNazarim';
@@ -38,6 +39,7 @@ export default function App() {
 
       <main id="ana-icerik">
         <Hero onExploreClick={handleExploreClick} />
+        <ManufacturerTrust />
         <Categories onSelectCategory={setActiveCategory} />
         <ProductShowcase
           activeCategory={activeCategory}
