@@ -12,6 +12,8 @@ import {StoreLocationSection} from './components/StoreLocationSection';
 import {ContactSection} from './components/ContactSection';
 import {Footer} from './components/Footer';
 import {FloatingWhatsApp} from './components/FloatingWhatsApp';
+import {FloatingInstagram} from './components/FloatingInstagram';
+import {InstagramBanner} from './components/InstagramBanner';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
@@ -46,10 +48,12 @@ export default function App() {
         <BrandStory />
         <ExactLocationSection />
         <StoreLocationSection />
+        <InstagramBanner />
         <ContactSection />
       </main>
 
       <Footer onSelectCategory={setActiveCategory} />
+      <FloatingInstagram />
       <FloatingWhatsApp />
     </div>
   );
