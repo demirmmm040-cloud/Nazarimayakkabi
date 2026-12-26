@@ -8,6 +8,7 @@ import {
   Send,
 } from 'lucide-react';
 import {STORE_CONFIG} from '../data/storeData';
+import {InstagramButton} from './InstagramButton';
 
 interface FormState {
   fullName: string;
@@ -122,8 +123,8 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* WhatsApp Button */}
-            <div className="mt-9">
+            {/* WhatsApp & Instagram Buttons */}
+            <div className="mt-9 space-y-3">
               {whatsappUrl ? (
                 <a
                   href={whatsappUrl}
@@ -157,6 +158,8 @@ export function ContactSection() {
                   )}
                 </>
               )}
+
+              <InstagramButton variant="gradient" showHandle fullWidth />
             </div>
           </div>
 

@@ -27,6 +27,10 @@ export interface StoreConfig {
     postalCode: string;
     full: string;
   };
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
   mapsQuery: string;
   directionsUrl: string;
   /** Doğrulanmış telefon numarası girildiğinde aktif olur (ör. "+90 342 000 00 00"). */
@@ -41,6 +45,7 @@ export interface StoreConfig {
     closesAt: string | null;
     daysNote: string;
   };
+  instagramHandle: string;
   socialLinks: {
     instagram: string | null;
     facebook: string | null;
@@ -60,9 +65,13 @@ export const STORE_CONFIG: StoreConfig = {
     postalCode: '27100',
     full: 'Kepenek, Kabasakal Paşa Cami Sk. No:14, 27100 Şahinbey/Gaziantep',
   },
-  mapsQuery: 'Kepenek, Kabasakal Paşa Cami Sk. No:14, 27100 Şahinbey/Gaziantep',
+  coordinates: {
+    lat: 37.0633082,
+    lng: 37.3792799,
+  },
+  mapsQuery: '37.0633082,37.3792799',
   directionsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=Kepenek%2C+Kabasakal+Pa%C5%9Fa+Cami+Sk.+No%3A14%2C+27100+%C5%9Eahinbey%2FGaziantep',
+    'https://www.google.com/maps/dir/?api=1&destination=37.0633082,37.3792799',
   phone: '+90 554 104 94 23',
   whatsappNumber: '905541049423',
   whatsappDefaultMessage:
@@ -73,16 +82,16 @@ export const STORE_CONFIG: StoreConfig = {
     closesAt: null,
     daysNote: 'Kapanış saati ve tatil günleri mağaza tarafından güncellenecektir.',
   },
+  instagramHandle: '@nazarim_ayakkabi',
   socialLinks: {
-    instagram: null,
+    instagram: 'https://www.instagram.com/nazarim_ayakkabi/',
     facebook: null,
-    googleMaps:
-      'https://www.google.com/maps/search/?api=1&query=Nazar%C4%B1m+Ayakkab%C4%B1+Kepenek+Kabasakal+Pa%C5%9Fa+Cami+Sk+No%3A14+%C5%9Eahinbey+Gaziantep',
+    googleMaps: 'https://maps.app.goo.gl/Zqfc1ZcHFZux3NQH9',
   },
 };
 
 export const IMAGES = {
-  hero: '/src/assets/images/hero_sneakers_campaign_1798062097187.jpg',
+  hero: '/src/assets/images/hero_flash_trio_1798294411414.jpg',
   womenSneakers: '/src/assets/images/cat_women_sneakers_1798062099634.jpg',
   menSneakers: '/src/assets/images/cat_men_sneakers_1798062100268.jpg',
   dailySneakers: '/src/assets/images/cat_daily_sneakers_1798062099927.jpg',

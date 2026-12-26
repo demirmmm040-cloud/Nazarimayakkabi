@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {CATEGORIES, CategoryId, STORE_CONFIG} from '../data/storeData';
+import {InstagramButton} from './InstagramButton';
 
 interface FooterProps {
   onSelectCategory: (category: CategoryId) => void;
@@ -43,6 +44,9 @@ export function Footer({onSelectCategory}: FooterProps) {
               Kadın, erkek ve çocuk spor ayakkabıları, günlük sneaker modelleri, sandalet
               ve terlik seçeneklerini fiziksel mağazamızda bir araya getiriyoruz.
             </p>
+            <div className="mt-6">
+              <InstagramButton variant="gradient" showHandle />
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -153,23 +157,15 @@ export function Footer({onSelectCategory}: FooterProps) {
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
 
-              {STORE_CONFIG.socialLinks.instagram ? (
+              {STORE_CONFIG.socialLinks.instagram && (
                 <a
                   href={STORE_CONFIG.socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F8F7F4]/80 transition-colors hover:text-[#C8A97E]"
+                  className="text-[#F8F7F4]/85 transition-colors hover:text-[#E1306C]"
                 >
-                  Instagram
+                  {STORE_CONFIG.instagramHandle}
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handleUnconfiguredSocial('Instagram')}
-                  className="text-[#F8F7F4]/65 transition-colors hover:text-[#C8A97E]"
-                >
-                  Instagram
-                </button>
               )}
 
               {STORE_CONFIG.socialLinks.facebook ? (

@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {Menu, X, ArrowUpRight} from 'lucide-react';
 import {CategoryId, NAV_LINKS, STORE_CONFIG} from '../data/storeData';
+import {InstagramButton} from './InstagramButton';
 
 interface HeaderProps {
   onSelectCategory: (category: CategoryId) => void;
@@ -174,6 +175,7 @@ export function Header({onSelectCategory}: HeaderProps) {
               </a>
             )}
             <div className="flex flex-col gap-2.5">
+              <InstagramButton variant="gradient" fullWidth />
               {STORE_CONFIG.whatsappNumber && (
                 <a
                   href={`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
