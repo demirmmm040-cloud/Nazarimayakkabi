@@ -10,12 +10,17 @@ import {
   useApiLoadingStatus,
 } from '@vis.gl/react-google-maps';
 import {ExternalLink, MapPin} from 'lucide-react';
-import {STORE_CONFIG} from '../data/storeData';
+import {BUSINESS_LOCATION} from '../data/storeData';
 
 const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 const ATTRIBUTION_ID = 'gmp_mcp_codeassist_v1_aistudio';
-const STORE_COORDS = STORE_CONFIG.coordinates;
-const COORDS_QUERY = `${STORE_COORDS.lat},${STORE_COORDS.lng}`;
+
+// Sabit işletme koordinatları — hiçbir isim araması veya Places API sorgusu yapılmaz.
+const BUSINESS_COORDS = {
+  lat: BUSINESS_LOCATION.BUSINESS_LATITUDE,
+  lng: BUSINESS_LOCATION.BUSINESS_LONGITUDE,
+};
+const COORDS_QUERY = `${BUSINESS_COORDS.lat},${BUSINESS_COORDS.lng}`;
 
 function EmbedFallback() {
   if (MAPS_API_KEY) {
@@ -30,7 +35,7 @@ function EmbedFallback() {
     return (
       <div className="relative h-full w-full bg-[#EEEEEE]">
         <iframe
-          title="NAZARIM AYAKKABI Gaziantep Mağaza Konumu"
+          title={`${BUSINESS_LOCATION.BUSINESS_NAME} Konumu`}
           src={`https://www.google.com/maps/embed/v1/place?${params.toString()}`}
           className="h-full w-full border-0"
           style={{border: 0, minHeight: 200}}
@@ -46,18 +51,15 @@ function EmbedFallback() {
     <div className="flex h-full w-full flex-col items-center justify-center bg-[#F8F7F4] p-8 text-center">
       <MapPin className="mb-3 h-7 w-7 text-[#C8A97E]" />
       <p className="font-display text-lg font-semibold text-[#171717]">
-        {STORE_CONFIG.brandName}
-      </p>
-      <p className="mt-1 max-w-sm text-sm text-[#171717]/75">
-        {STORE_CONFIG.address.full}
+        {BUSINESS_LOCATION.BUSINESS_NAME}
       </p>
       <a
-        href={STORE_CONFIG.socialLinks.googleMaps}
+        href={BUSINESS_LOCATION.BUSINESS_MAP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-5 inline-flex items-center gap-2 bg-[#171717] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#171717]/85"
       >
-        Google Haritalar&apos;da Aç
+        Yol Tarifi Al
         <ExternalLink className="h-4 w-4" />
       </a>
     </div>
@@ -90,7 +92,7 @@ function InteractiveStoreMap() {
   return (
     <GoogleMap
       mapId="DEMO_MAP_ID"
-      defaultCenter={STORE_COORDS}
+      defaultCenter={BUSINESS_COORDS}
       defaultZoom={18}
       gestureHandling="cooperative"
       mapTypeControl={false}
@@ -101,39 +103,33 @@ function InteractiveStoreMap() {
     >
       <AdvancedMarker
         ref={markerRef}
-        position={STORE_COORDS}
-        title={STORE_CONFIG.brandName}
+        position={BUSINESS_COORDS}
+        title={BUSINESS_LOCATION.BUSINESS_NAME}
         onClick={() => setInfoOpen(true)}
       >
-        <Pin background="#171717" borderColor="#C8A97E" glyphColor="#C8A97E" />
+        <Pin
+          background="#171717"
+          borderColor="#C8A97E"
+          glyphColor="#C8A97E"
+          scale={1.15}
+        />
       </AdvancedMarker>
 
       {infoOpen && marker && (
         <InfoWindow anchor={marker} onClose={handleCloseInfo}>
-          <div className="max-w-[240px] p-1 text-[#171717]">
+          <div className="max-w-[220px] p-1 text-[#171717]">
             <p className="font-display text-sm font-bold text-[#171717]">
-              {STORE_CONFIG.brandName}
+              {BUSINESS_LOCATION.BUSINESS_NAME}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#171717]/75">
-              {STORE_CONFIG.address.full}
-            </p>
-            <div className="mt-2.5 flex items-center gap-3">
+            <div className="mt-2">
               <a
-                href={STORE_CONFIG.directionsUrl}
+                href={BUSINESS_LOCATION.BUSINESS_MAP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#171717] underline decoration-[#C8A97E] underline-offset-2"
               >
                 Yol Tarifi Al
                 <ExternalLink className="h-3 w-3" />
-              </a>
-              <a
-                href={STORE_CONFIG.socialLinks.googleMaps}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-medium text-[#171717]/70 underline underline-offset-2 hover:text-[#171717]"
-              >
-                Haritada Aç
               </a>
             </div>
           </div>
@@ -146,14 +142,14 @@ function InteractiveStoreMap() {
 export function StoreMap() {
   if (!MAPS_API_KEY) {
     return (
-      <div className="h-[440px] w-full overflow-hidden border border-[#171717]/15 bg-[#FFFFFF] sm:h-[520px]">
+      <div className="h-[400px] w-full overflow-hidden border border-[#171717]/15 bg-[#FFFFFF] sm:h-[460px] lg:h-[520px]">
         <EmbedFallback />
       </div>
     );
   }
 
   return (
-    <div className="h-[440px] w-full overflow-hidden border border-[#171717]/15 bg-[#FFFFFF] sm:h-[520px]">
+    <div className="h-[400px] w-full overflow-hidden border border-[#171717]/15 bg-[#FFFFFF] sm:h-[460px] lg:h-[520px]">
       <APIProvider apiKey={MAPS_API_KEY} language="tr" region="TR">
         <InteractiveStoreMap />
       </APIProvider>

@@ -6,6 +6,18 @@
  * Bu dijital vitrinde fiyat, marka adı, stok bilgisi veya ürün kodu yer almaz.
  */
 
+/**
+ * İşletmeye ait TEK ve SABİT konum yapılandırması.
+ * Kaynak bağlantı: https://maps.app.goo.gl/ny2FPbhFUmUDWYFv7
+ * Hiçbir isim araması veya Places API sorgusu kullanılmaz.
+ */
+export const BUSINESS_LOCATION = {
+  BUSINESS_NAME: 'Nazarım Ayakkabı',
+  BUSINESS_MAP_URL: 'https://maps.app.goo.gl/ny2FPbhFUmUDWYFv7',
+  BUSINESS_LATITUDE: 37.0633082,
+  BUSINESS_LONGITUDE: 37.3792799,
+} as const;
+
 export type CategoryId =
   | 'all'
   | 'kadin-spor'
@@ -66,12 +78,11 @@ export const STORE_CONFIG: StoreConfig = {
     full: 'Kepenek, Kabasakal Paşa Cami Sk. No:14, 27100 Şahinbey/Gaziantep',
   },
   coordinates: {
-    lat: 37.0633082,
-    lng: 37.3792799,
+    lat: BUSINESS_LOCATION.BUSINESS_LATITUDE,
+    lng: BUSINESS_LOCATION.BUSINESS_LONGITUDE,
   },
-  mapsQuery: '37.0633082,37.3792799',
-  directionsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=37.0633082,37.3792799',
+  mapsQuery: `${BUSINESS_LOCATION.BUSINESS_LATITUDE},${BUSINESS_LOCATION.BUSINESS_LONGITUDE}`,
+  directionsUrl: BUSINESS_LOCATION.BUSINESS_MAP_URL,
   phone: '+90 554 104 94 23',
   whatsappNumber: '905541049423',
   whatsappDefaultMessage:
@@ -86,7 +97,7 @@ export const STORE_CONFIG: StoreConfig = {
   socialLinks: {
     instagram: 'https://www.instagram.com/nazarim_ayakkabi/',
     facebook: null,
-    googleMaps: 'https://maps.app.goo.gl/Zqfc1ZcHFZux3NQH9',
+    googleMaps: BUSINESS_LOCATION.BUSINESS_MAP_URL,
   },
 };
 
