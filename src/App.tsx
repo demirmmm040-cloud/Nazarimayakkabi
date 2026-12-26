@@ -11,6 +11,7 @@ import {ExactLocationSection} from './components/ExactLocationSection';
 import {StoreLocationSection} from './components/StoreLocationSection';
 import {ContactSection} from './components/ContactSection';
 import {Footer} from './components/Footer';
+import {FloatingWhatsApp} from './components/FloatingWhatsApp';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
@@ -49,6 +50,7 @@ export default function App() {
       </main>
 
       <Footer onSelectCategory={setActiveCategory} />
+      <FloatingWhatsApp />
     </div>
   );
 }

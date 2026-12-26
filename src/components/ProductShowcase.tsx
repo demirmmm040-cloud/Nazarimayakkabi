@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import {ArrowRight, MapPin, X} from 'lucide-react';
+import {ArrowRight, MapPin, MessageCircle, X} from 'lucide-react';
 import {
   CATEGORIES,
   CategoryId,
@@ -227,6 +227,19 @@ export function ProductShowcase({
               </div>
 
               <div className="mt-7 flex flex-col gap-2.5">
+                {STORE_CONFIG.whatsappNumber && (
+                  <a
+                    href={`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                      `Merhaba, NAZARIM AYAKKABI mağazanızdaki "${selectedItem.categoryLabel}" seçenekleri hakkında bilgi almak istiyorum.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#25D366] px-5 py-3 text-sm font-bold text-[#FFFFFF] transition-colors hover:bg-[#1fb858]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp ile Bilgi Al
+                  </a>
+                )}
                 <a
                   href={STORE_CONFIG.directionsUrl}
                   target="_blank"

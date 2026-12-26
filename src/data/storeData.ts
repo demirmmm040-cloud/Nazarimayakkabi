@@ -63,8 +63,8 @@ export const STORE_CONFIG: StoreConfig = {
   mapsQuery: 'Kepenek, Kabasakal Paşa Cami Sk. No:14, 27100 Şahinbey/Gaziantep',
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Kepenek%2C+Kabasakal+Pa%C5%9Fa+Cami+Sk.+No%3A14%2C+27100+%C5%9Eahinbey%2FGaziantep',
-  phone: null,
-  whatsappNumber: null,
+  phone: '+90 554 104 94 23',
+  whatsappNumber: '905541049423',
   whatsappDefaultMessage:
     'Merhaba, NAZARIM AYAKKABI mağazanızdaki spor ayakkabı çeşitleri ve ziyaret saatleri hakkında bilgi almak istiyorum.',
   email: null,

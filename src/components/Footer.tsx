@@ -115,14 +115,34 @@ export function Footer({onSelectCategory}: FooterProps) {
             <p className="mt-2 text-[13px] text-[#F8F7F4]/65 tabular-nums">
               Açılış Saati: {STORE_CONFIG.openingHours.opensAt}
             </p>
-            <p className="mt-1 text-[13px] text-[#F8F7F4]/65">
+            <p className="mt-1 text-[13px] text-[#F8F7F4]/75">
               Telefon:{' '}
-              {STORE_CONFIG.phone
-                ? STORE_CONFIG.phone
-                : 'Güncelleniyor'}
+              {STORE_CONFIG.phone ? (
+                <a
+                  href={`tel:${STORE_CONFIG.phone.replace(/\s+/g, '')}`}
+                  className="font-semibold text-[#FFFFFF] tabular-nums transition-colors hover:text-[#C8A97E]"
+                >
+                  {STORE_CONFIG.phone}
+                </a>
+              ) : (
+                'Güncelleniyor'
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 text-[13px]">
+              {STORE_CONFIG.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                    STORE_CONFIG.whatsappDefaultMessage
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#25D366] underline decoration-[#25D366]/60 underline-offset-4 transition-colors hover:text-[#4ade80]"
+                >
+                  WhatsApp
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
               <a
                 href={STORE_CONFIG.socialLinks.googleMaps}
                 target="_blank"

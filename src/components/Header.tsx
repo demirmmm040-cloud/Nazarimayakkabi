@@ -162,18 +162,41 @@ export function Header({onSelectCategory}: HeaderProps) {
             <p className="mb-1 text-xs font-semibold tracking-[0.12em] uppercase text-[#C8A97E]">
               {STORE_CONFIG.distinctionLabel}
             </p>
-            <p className="mb-5 text-sm leading-relaxed text-[#E5E7EB]/82">
+            <p className="mb-4 text-sm leading-relaxed text-[#E5E7EB]/82">
               {STORE_CONFIG.address.full}
             </p>
-            <a
-              href={STORE_CONFIG.directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#C8A97E] px-6 py-3 text-sm font-bold text-[#111111]"
-            >
-              Mağazamıza Yol Tarifi
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+            {STORE_CONFIG.phone && (
+              <a
+                href={`tel:${STORE_CONFIG.phone.replace(/\s+/g, '')}`}
+                className="mb-4 block text-sm font-semibold text-[#FFFFFF] tabular-nums hover:text-[#C8A97E]"
+              >
+                {STORE_CONFIG.phone}
+              </a>
+            )}
+            <div className="flex flex-col gap-2.5">
+              {STORE_CONFIG.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                    STORE_CONFIG.whatsappDefaultMessage
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#25D366] px-6 py-3 text-sm font-bold text-[#FFFFFF]"
+                >
+                  WhatsApp ile Yazın
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
+              <a
+                href={STORE_CONFIG.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C8A97E] px-6 py-3 text-sm font-bold text-[#111111]"
+              >
+                Mağazamıza Yol Tarifi
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
       )}

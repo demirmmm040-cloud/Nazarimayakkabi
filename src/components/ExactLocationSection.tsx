@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Check, Clock, Copy, MapPin, Navigation} from 'lucide-react';
+import {Check, Clock, Copy, MapPin, Navigation, Phone} from 'lucide-react';
 import {STORE_CONFIG} from '../data/storeData';
 
 export function ExactLocationSection() {
@@ -159,7 +159,7 @@ export function ExactLocationSection() {
               </div>
             </div>
 
-            <div className="mt-8 border-t border-[#FFFFFF]/12 pt-6">
+            <div className="mt-8 space-y-5 border-t border-[#FFFFFF]/12 pt-6">
               <div className="flex items-start gap-3">
                 <Clock
                   aria-hidden="true"
@@ -174,6 +174,21 @@ export function ExactLocationSection() {
                   </p>
                 </div>
               </div>
+
+              {STORE_CONFIG.phone && (
+                <div className="flex items-center gap-3">
+                  <Phone
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-[#C8A97E]"
+                  />
+                  <a
+                    href={`tel:${STORE_CONFIG.phone.replace(/\s+/g, '')}`}
+                    className="text-[14px] font-semibold text-[#FFFFFF] tabular-nums transition-colors hover:text-[#C8A97E]"
+                  >
+                    {STORE_CONFIG.phone}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>

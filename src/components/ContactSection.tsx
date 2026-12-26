@@ -29,6 +29,12 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [whatsappNotice, setWhatsappNotice] = useState(false);
 
+  const whatsappUrl = STORE_CONFIG.whatsappNumber
+    ? `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        STORE_CONFIG.whatsappDefaultMessage
+      )}`
+    : null;
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.fullName.trim() || !form.contactInfo.trim() || !form.message.trim()) {
@@ -38,19 +44,6 @@ export function ContactSection() {
     setError(null);
     setSubmitted(true);
     setForm(INITIAL_FORM);
-  };
-
-  const handleWhatsAppClick = () => {
-    if (STORE_CONFIG.whatsappNumber) {
-      const encoded = encodeURIComponent(STORE_CONFIG.whatsappDefaultMessage);
-      window.open(
-        `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encoded}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-      return;
-    }
-    setWhatsappNotice(true);
   };
 
   return (
@@ -131,24 +124,38 @@ export function ContactSection() {
 
             {/* WhatsApp Button */}
             <div className="mt-9">
-              <button
-                type="button"
-                onClick={handleWhatsAppClick}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#C8A97E] px-6 py-3 text-sm font-bold text-[#141518] transition-colors duration-200 hover:bg-[#d8be98]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp ile İletişim
-              </button>
-              {whatsappNotice && !STORE_CONFIG.whatsappNumber && (
-                <p
-                  role="status"
-                  className="mt-3 text-[13px] leading-relaxed text-[#E5E7EB]/78"
+              {whatsappUrl ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3 text-sm font-bold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#1fb858]"
                 >
-                  WhatsApp hattı numarası henüz tanımlanmamıştır. Mağaza sahibi iletişim
-                  numarasını eklediğinde bu buton doğrudan sohbete yönlendirecektir;
-                  şimdilik sağdaki formu kullanabilir veya mağazamızı ziyaret
-                  edebilirsiniz.
-                </p>
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp ile İletişim
+                </a>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setWhatsappNotice(true)}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#C8A97E] px-6 py-3 text-sm font-bold text-[#141518] transition-colors duration-200 hover:bg-[#d8be98]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp ile İletişim
+                  </button>
+                  {whatsappNotice && (
+                    <p
+                      role="status"
+                      className="mt-3 text-[13px] leading-relaxed text-[#E5E7EB]/78"
+                    >
+                      WhatsApp hattı numarası henüz tanımlanmamıştır. Mağaza sahibi iletişim
+                      numarasını eklediğinde bu buton doğrudan sohbete yönlendirecektir;
+                      şimdilik sağdaki formu kullanabilir veya mağazamızı ziyaret
+                      edebilirsiniz.
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </div>
