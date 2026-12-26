@@ -8,14 +8,15 @@
 
 /**
  * İşletmeye ait TEK ve SABİT konum yapılandırması.
- * Kaynak bağlantı: https://maps.app.goo.gl/ny2FPbhFUmUDWYFv7
+ * Kaynak konum: 37°03'47.7"N 37°22'44.7"E (37.0632546, 37.3790689)
  * Hiçbir isim araması veya Places API sorgusu kullanılmaz.
  */
 export const BUSINESS_LOCATION = {
   BUSINESS_NAME: 'Nazarım Ayakkabı',
-  BUSINESS_MAP_URL: 'https://maps.app.goo.gl/ny2FPbhFUmUDWYFv7',
-  BUSINESS_LATITUDE: 37.0633082,
-  BUSINESS_LONGITUDE: 37.3792799,
+  BUSINESS_MAP_URL:
+    "https://www.google.com/maps/place/37%C2%B003'47.7%22N+37%C2%B022'44.7%22E/@37.0632546,37.3790689,18z/data=!4m4!3m3!8m2!3d37.0632546!4d37.3790689?hl=tr",
+  BUSINESS_LATITUDE: 37.0632546,
+  BUSINESS_LONGITUDE: 37.3790689,
 } as const;
 
 export type CategoryId =
